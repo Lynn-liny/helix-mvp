@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { tickets } from "@/lib/mockData";
+import { Ticket } from "@/lib/types";
 import { ConfidenceBadge, PriorityBadge, SlaBadge, StatusBadge } from "./Badge";
 
-export function TicketTable() {
+export function TicketTable({ rows = tickets }: { rows?: Ticket[] }) {
   return (
     <div className="overflow-hidden rounded-lg border border-line bg-white shadow-panel">
       <div className="overflow-x-auto">
@@ -17,7 +18,7 @@ export function TicketTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
-            {tickets.map((ticket) => (
+            {rows.map((ticket) => (
               <tr key={ticket.id} className="hover:bg-slate-50">
                 <td className="px-4 py-4">
                   <Link href={`/tickets/${ticket.id}`} className="font-semibold text-ink hover:text-fern">
@@ -43,6 +44,14 @@ export function TicketTable() {
                 </td>
               </tr>
             ))}
+            {!rows.length ? (
+              <tr>
+                <td colSpan={9} className="px-4 py-10 text-center">
+                  <p className="font-semibold text-ink">No tickets match that search.</p>
+                  <p className="mt-1 text-sm text-moss">Try a customer name, order number, SKU, warehouse, supplier, issue, or agent.</p>
+                </td>
+              </tr>
+            ) : null}
           </tbody>
         </table>
       </div>

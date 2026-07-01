@@ -1,8 +1,7 @@
 import { AppShell } from "@/components/AppShell";
 import { ExportButton } from "@/components/ExportButton";
-import { TicketTable } from "@/components/TicketTable";
+import { InboxSearch } from "@/components/InboxSearch";
 import { tickets } from "@/lib/mockData";
-import { Search, SlidersHorizontal } from "lucide-react";
 
 export default function InboxPage() {
   return (
@@ -15,17 +14,7 @@ export default function InboxPage() {
         </div>
         <ExportButton />
       </div>
-      <div className="mb-4 flex flex-col gap-3 rounded-lg border border-line bg-white p-3 shadow-panel sm:flex-row">
-        <div className="flex flex-1 items-center gap-2 rounded-lg border border-line px-3 py-2">
-          <Search className="h-4 w-4 text-moss" />
-          <span className="text-sm text-moss">Search customer, order, SKU, or issue</span>
-        </div>
-        <button className="focus-ring inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-ink">
-          <SlidersHorizontal className="h-4 w-4" />
-          Filters
-        </button>
-      </div>
-      <TicketTable />
+      <InboxSearch />
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-line bg-white p-4">
           <p className="text-xs font-semibold uppercase text-moss">Demo ticket</p>
