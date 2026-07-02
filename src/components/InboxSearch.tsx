@@ -51,11 +51,11 @@ export function InboxSearch() {
       <div className="mb-4 flex flex-col gap-3 rounded-lg border border-line bg-white p-3 shadow-panel sm:flex-row">
         <label className="flex flex-1 items-center gap-2 rounded-lg border border-line px-3 py-2 focus-within:ring-2 focus-within:ring-fern focus-within:ring-offset-2">
           <Search className="h-4 w-4 text-moss" />
-          <span className="sr-only">Search tickets</span>
+          <span className="sr-only">Search tickets / 搜索工单</span>
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search customer, order, SKU, warehouse, supplier, or issue"
+            placeholder="Search customer, order, SKU, warehouse, supplier, or issue / 搜索客户、订单、SKU、仓库、供应商或问题"
             className="w-full border-0 bg-transparent text-sm text-ink placeholder:text-moss focus:outline-none"
           />
           {query ? (
@@ -63,7 +63,7 @@ export function InboxSearch() {
               type="button"
               onClick={() => setQuery("")}
               className="focus-ring rounded-md p-1 text-moss hover:bg-mist hover:text-ink"
-              aria-label="Clear search"
+              aria-label="Clear search / 清空搜索"
             >
               <X className="h-4 w-4" />
             </button>
@@ -71,14 +71,14 @@ export function InboxSearch() {
         </label>
         <button className="focus-ring inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-ink">
           <SlidersHorizontal className="h-4 w-4" />
-          Filters
+          Filters / 筛选
         </button>
       </div>
       <div className="mb-3 flex items-center justify-between text-sm text-moss">
         <span>
-          Showing <strong className="text-ink">{filteredTickets.length}</strong> of <strong className="text-ink">{tickets.length}</strong> tickets
+          Showing <strong className="text-ink">{filteredTickets.length}</strong> of <strong className="text-ink">{tickets.length}</strong> tickets / 共 <strong className="text-ink">{tickets.length}</strong> 个工单，显示 <strong className="text-ink">{filteredTickets.length}</strong> 个
         </span>
-        {normalizedQuery ? <span>Search: {query}</span> : null}
+        {normalizedQuery ? <span>Search / 搜索: {query}</span> : null}
       </div>
       <TicketTable rows={filteredTickets} />
     </>

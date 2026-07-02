@@ -1,10 +1,13 @@
 import * as XLSX from "xlsx";
 import { tickets } from "@/lib/mockData";
-import { buildTicketExportRows, ticketExportColumnWidths } from "@/lib/exportRows";
+import { buildTicketExportColumnWidths, buildTicketExportRows } from "@/lib/exportRows";
 
-export async function GET() {
-  const worksheet = XLSX.utils.json_to_sheet(buildTicketExportRows(tickets));
-  worksheet["!cols"] = ticketExportColumnWidths;
+export async function GET(request: Request) {
+  const url = new URL(request.url);
+  const selectedFields = url.searchParams.get("fields")?.split(",").filter(Boolean);
+
+  const worksheet = XLSX.utils.json_to_sheet(buildTicketExportRows(tickets, selectedFields));
+  worksheet["!cols"] = buildTicketExportColumnWidths(selectedFields);
 
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "Helix Tickets");

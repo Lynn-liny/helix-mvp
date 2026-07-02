@@ -49,6 +49,7 @@ export type Ticket = {
   channel: Channel;
   subject: string;
   originalMessage: string;
+  translatedMessage: string;
   attachments: string[];
   order: ShopifyOrder;
   issueCategory: string;

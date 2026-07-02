@@ -2,14 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Download, Home, Inbox, Lightbulb, LineChart } from "lucide-react";
+import { BarChart3, Download, Home, Inbox, Lightbulb, LineChart, ListChecks, MessageSquareText } from "lucide-react";
+import { LanguageToggle } from "./LanguageToggle";
 
 const navItems = [
-  { href: "/", label: "Support Inbox", icon: Inbox },
-  { href: "/dashboard", label: "Manager Dashboard", icon: Home },
-  { href: "/analytics", label: "Complaint Analytics", icon: BarChart3 },
-  { href: "/insights", label: "Executive Insights", icon: Lightbulb },
-  { href: "/export", label: "Export Report", icon: Download }
+  { href: "/", label: "Support Inbox / 客服收件箱", icon: Inbox },
+  { href: "/dashboard", label: "Manager Dashboard / 经理看板", icon: Home },
+  { href: "/tasks", label: "Task Queue / 任务队列", icon: ListChecks },
+  { href: "/analytics", label: "Complaint Analytics / 投诉分析", icon: BarChart3 },
+  { href: "/insights", label: "Executive Insights / 高管洞察", icon: Lightbulb },
+  { href: "/twilio-test", label: "Twilio Test / 短信测试", icon: MessageSquareText },
+  { href: "/export", label: "Export Report / 导出报告", icon: Download }
 ];
 
 export function Sidebar() {
@@ -22,7 +25,7 @@ export function Sidebar() {
           <div className="grid h-10 w-10 place-items-center rounded-lg bg-ink text-sm font-bold text-white">H</div>
           <div>
             <p className="text-lg font-bold text-ink">Helix</p>
-            <p className="text-xs text-moss">Support Intelligence</p>
+            <p className="text-xs text-moss">Support Intelligence / 客服智能</p>
           </div>
         </div>
       </div>
@@ -44,12 +47,15 @@ export function Sidebar() {
           );
         })}
       </nav>
+      <div className="mt-5">
+        <LanguageToggle />
+      </div>
       <div className="absolute bottom-6 left-5 right-5 rounded-lg border border-line bg-mist p-4">
         <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
           <LineChart className="h-4 w-4 text-fern" />
-          Live demo mode
+          Live demo mode / 演示模式
         </div>
-        <p className="text-xs leading-5 text-moss">Mock Shopify, email, SMS, and AI data. Every customer-facing action stays approval-gated.</p>
+        <p className="text-xs leading-5 text-moss">Mock integrations require human approval. / 模拟集成数据，所有客户回复都需要人工审批。</p>
       </div>
     </aside>
   );

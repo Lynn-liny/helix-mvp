@@ -1,14 +1,14 @@
 "use client";
 
 import * as XLSX from "xlsx";
-import { buildTicketExportRows, ticketExportColumnWidths } from "./exportRows";
+import { buildTicketExportColumnWidths, buildTicketExportRows } from "./exportRows";
 import { Ticket } from "./types";
 
-export function exportTicketsToWorkbook(tickets: Ticket[]) {
-  const rows = buildTicketExportRows(tickets);
+export function exportTicketsToWorkbook(tickets: Ticket[], selectedFields?: string[]) {
+  const rows = buildTicketExportRows(tickets, selectedFields);
 
   const worksheet = XLSX.utils.json_to_sheet(rows);
-  worksheet["!cols"] = ticketExportColumnWidths;
+  worksheet["!cols"] = buildTicketExportColumnWidths(selectedFields);
 
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "Helix Tickets");
